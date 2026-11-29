@@ -14,7 +14,8 @@
 #' \describe{
 #'   \item{`supp`}{Minimum support of the mined rules (default 0.1).}
 #'   \item{`conf`}{Minimum confidence of the mined rules (default 0.5).}
-#'   \item{`maxlen`}{Maximum number of items in a rule, including the class (default 5).}
+#'   \item{`maxlen`}{Maximum number of items in a rule, including the class
+#'     (default 5).}
 #'   \item{`pruning`}{Pruning strategy, `"M1"` or `"M2"` (default `"M1"`).}
 #'   \item{`disc.method`}{Discretization method for numeric features
 #'     (default `"mdlp"`, a supervised method).}
@@ -28,8 +29,9 @@
 #' task = mlr3::tsk("iris")
 #' learner = LearnerClassifCBA$new()
 #' learner$param_set$values$supp = 0.05
-#' learner$train(task, row_ids = seq(1, 150, by = 2))
-#' prediction = learner$predict(task, row_ids = seq(2, 150, by = 2))
+#' is.train = seq_len(task$nrow) %% 2 == 1
+#' learner$train(task, row_ids = which(is.train))
+#' prediction = learner$predict(task, row_ids = which(!is.train))
 #' prediction$score(mlr3::msr("classif.ce"))
 #' # the learner is also available from the mlr3 dictionary
 #' mlr3::lrn("classif.cba")
@@ -44,8 +46,10 @@ LearnerClassifCBA = R6::R6Class(
     #' Creates a new instance of this learner.
     initialize = function() {
       param_set = paradox::ps(
-        supp = paradox::p_dbl(lower = 0, upper = 1, default = 0.1, tags = "train"),
-        conf = paradox::p_dbl(lower = 0, upper = 1, default = 0.5, tags = "train"),
+        supp = paradox::p_dbl(
+          lower = 0, upper = 1, default = 0.1, tags = "train"),
+        conf = paradox::p_dbl(
+          lower = 0, upper = 1, default = 0.5, tags = "train"),
         maxlen = paradox::p_int(lower = 2L, default = 5L, tags = "train"),
         pruning = paradox::p_fct(c("M1", "M2"), default = "M1", tags = "train"),
         disc.method = paradox::p_fct(
@@ -66,14 +70,15 @@ LearnerClassifCBA = R6::R6Class(
   ),
   private = list(
     .train = function(task) {
-      pv = self$param_set$get_values(tags = "train")
-      data = as.data.frame(task$data())
-      do.call(arulesCBA::CBA, c(list(formula = task$formula(), data = data), pv))
+      param.values = self$param_set$get_values(tags = "train")
+      train.df = as.data.frame(task$data())
+      cba.args = list(formula = task$formula(), data = train.df)
+      do.call(arulesCBA::CBA, c(cba.args, param.values))
     },
     .predict = function(task) {
-      newdata = as.data.frame(task$data(cols = task$feature_names))
-      pred = stats::predict(self$model, newdata = newdata)
-      list(response = as.character(pred))
+      test.df = as.data.frame(task$data(cols = task$feature_names))
+      pred.class = stats::predict(self$model, newdata = test.df)
+      list(response = as.character(pred.class))
     }
   )
 )

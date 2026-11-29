@@ -22,13 +22,14 @@ remotes::install_github("anasben0/MLR3-arulesCBA")
 
 ```r
 library(mlr3arulesCBA)
-task = mlr3::tsk("iris")
-learner = mlr3::lrn("classif.cba", supp = 0.05, conf = 0.8)
-learner$train(task, row_ids = seq(1, 150, by = 2))
-prediction = learner$predict(task, row_ids = seq(2, 150, by = 2))
-prediction$score(mlr3::msr("classif.ce"))
+iris.task = mlr3::tsk("iris")
+cba.learner = mlr3::lrn("classif.cba", supp = 0.05, conf = 0.8)
+is.train = seq_len(iris.task$nrow) %% 2 == 1
+cba.learner$train(iris.task, row_ids = which(is.train))
+iris.pred = cba.learner$predict(iris.task, row_ids = which(!is.train))
+iris.pred$score(mlr3::msr("classif.ce"))
 ## look at the rules that were learned
-arules::inspect(learner$model$rules)
+arules::inspect(cba.learner$model$rules)
 ```
 
 Hyperparameters (all passed to `arulesCBA::CBA()`):
