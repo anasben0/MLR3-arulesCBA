@@ -83,6 +83,6 @@ hyperparameters; tuning `supp` and `conf` could probably improve it a bit.
 
 ## Related work
 
-- Course wiki with the other learners made by students: https://github.com/tdhock/2026-01-aa-grande-echelle/wiki/projets
+- Course wiki with the other learners made by students: https://github.com/tdhock/2026-08-aa-grande-echelle/wiki/projets
 - [arulesCBA](https://github.com/mhahsler/arulesCBA) ([CRAN](https://cran.r-project.org/package=arulesCBA)), the package used for train (`arulesCBA::CBA()`) and predict.
 - [mlr3extralearners](https://github.com/mlr-org/mlr3extralearners), where this learner could be added.
