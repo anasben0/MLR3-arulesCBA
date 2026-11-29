@@ -1,0 +1,25 @@
+test_that("train and predict on iris gives good predictions", {
+  task <- mlr3::tsk("iris")
+  learner <- LearnerClassifCBA$new()
+  train_ids <- seq(1, 150, by = 2)
+  test_ids <- seq(2, 150, by = 2)
+  learner$train(task, row_ids = train_ids)
+  expect_s3_class(learner$model, "CBA")
+  pred <- learner$predict(task, row_ids = test_ids)
+  expect_s3_class(pred, "PredictionClassif")
+  expect_equal(length(pred$response), length(test_ids))
+  expect_true(all(pred$response %in% task$class_names))
+  # iris is easy, the rules should make few mistakes
+  expect_lt(pred$score(mlr3::msr("classif.ce")), 0.15)
+})
+
+test_that("hyperparameters are used and two-class task works", {
+  task <- mlr3::tsk("sonar")
+  learner <- mlr3::lrn("classif.cba", supp = 0.05, conf = 0.8, pruning = "M2")
+  expect_equal(learner$param_set$values$supp, 0.05)
+  learner$train(task)
+  pred <- learner$predict(task)
+  expect_setequal(levels(pred$response), task$class_names)
+  # better than always predicting the majority class (error 0.47)
+  expect_lt(pred$score(mlr3::msr("classif.ce")), 0.4)
+})

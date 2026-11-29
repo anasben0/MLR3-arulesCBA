@@ -1,0 +1,23 @@
+Package: mlr3arulesCBA
+Type: Package
+Title: Classification Based on Association Rules Learner for 'mlr3'
+Version: 0.1.0
+Authors@R: person("Anas", "Benchikhi", role = c("aut", "cre"),
+    email = "anasben0@users.noreply.github.com")
+Description: Provides a 'mlr3' learner for the CBA (Classification Based on
+    Association rules) algorithm implemented in the 'arulesCBA' package.
+    The learner mines class association rules with 'apriori', keeps a
+    small set of good rules and uses them to predict the class of new
+    observations.
+License: GPL-3
+Encoding: UTF-8
+Imports:
+    arulesCBA,
+    mlr3,
+    paradox,
+    R6
+Suggests:
+    testthat
+URL: https://github.com/anasben0/MLR3-arulesCBA
+BugReports: https://github.com/anasben0/MLR3-arulesCBA/issues
+Config/roxygen2/version: 8.1.1

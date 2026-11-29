@@ -1,0 +1,5 @@
+^\.github$
+^benchmark$
+^README\.md$
+^.*\.Rproj$
+^\.Rproj\.user$

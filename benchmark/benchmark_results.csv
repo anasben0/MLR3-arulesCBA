@@ -1,0 +1,41 @@
+task_id,learner_id,iteration,classif.ce
+sonar,CBA (arulesCBA),1,0.214285714285714
+sonar,CBA (arulesCBA),2,0.285714285714286
+sonar,CBA (arulesCBA),3,0.261904761904762
+sonar,CBA (arulesCBA),4,0.317073170731707
+sonar,CBA (arulesCBA),5,0.195121951219512
+sonar,featureless,1,0.452380952380952
+sonar,featureless,2,0.357142857142857
+sonar,featureless,3,0.452380952380952
+sonar,featureless,4,0.51219512195122
+sonar,featureless,5,0.560975609756098
+sonar,cv_glmnet,1,0.166666666666667
+sonar,cv_glmnet,2,0.333333333333333
+sonar,cv_glmnet,3,0.261904761904762
+sonar,cv_glmnet,4,0.292682926829268
+sonar,cv_glmnet,5,0.24390243902439
+sonar,nearest_neighbors,1,0.142857142857143
+sonar,nearest_neighbors,2,0.0476190476190476
+sonar,nearest_neighbors,3,0.0952380952380952
+sonar,nearest_neighbors,4,0.219512195121951
+sonar,nearest_neighbors,5,0.121951219512195
+wine,CBA (arulesCBA),1,0.0277777777777778
+wine,CBA (arulesCBA),2,0.0277777777777778
+wine,CBA (arulesCBA),3,0.111111111111111
+wine,CBA (arulesCBA),4,0.0857142857142857
+wine,CBA (arulesCBA),5,0.0571428571428571
+wine,featureless,1,0.583333333333333
+wine,featureless,2,0.694444444444445
+wine,featureless,3,0.638888888888889
+wine,featureless,4,0.457142857142857
+wine,featureless,5,0.628571428571429
+wine,cv_glmnet,1,0
+wine,cv_glmnet,2,0
+wine,cv_glmnet,3,0.0555555555555556
+wine,cv_glmnet,4,0.0571428571428571
+wine,cv_glmnet,5,0
+wine,nearest_neighbors,1,0.0555555555555556
+wine,nearest_neighbors,2,0
+wine,nearest_neighbors,3,0.0555555555555556
+wine,nearest_neighbors,4,0.114285714285714
+wine,nearest_neighbors,5,0.0285714285714286
