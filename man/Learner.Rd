@@ -26,11 +26,11 @@ the first matching rule and does not give class probabilities.
 }
 
 \examples{
-task <- mlr3::tsk("iris")
-learner <- LearnerClassifCBA$new()
-learner$param_set$values$supp <- 0.05
+task = mlr3::tsk("iris")
+learner = LearnerClassifCBA$new()
+learner$param_set$values$supp = 0.05
 learner$train(task, row_ids = seq(1, 150, by = 2))
-prediction <- learner$predict(task, row_ids = seq(2, 150, by = 2))
+prediction = learner$predict(task, row_ids = seq(2, 150, by = 2))
 prediction$score(mlr3::msr("classif.ce"))
 # the learner is also available from the mlr3 dictionary
 mlr3::lrn("classif.cba")

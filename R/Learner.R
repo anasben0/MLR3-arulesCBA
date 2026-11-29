@@ -25,25 +25,25 @@
 #' Association Rule Mining. KDD'98, 80-86.
 #'
 #' @examples
-#' task <- mlr3::tsk("iris")
-#' learner <- LearnerClassifCBA$new()
-#' learner$param_set$values$supp <- 0.05
+#' task = mlr3::tsk("iris")
+#' learner = LearnerClassifCBA$new()
+#' learner$param_set$values$supp = 0.05
 #' learner$train(task, row_ids = seq(1, 150, by = 2))
-#' prediction <- learner$predict(task, row_ids = seq(2, 150, by = 2))
+#' prediction = learner$predict(task, row_ids = seq(2, 150, by = 2))
 #' prediction$score(mlr3::msr("classif.ce"))
 #' # the learner is also available from the mlr3 dictionary
 #' mlr3::lrn("classif.cba")
 #'
 #' @rdname Learner
 #' @export
-LearnerClassifCBA <- R6::R6Class(
+LearnerClassifCBA = R6::R6Class(
   "LearnerClassifCBA",
   inherit = mlr3::LearnerClassif,
   public = list(
     #' @description
     #' Creates a new instance of this learner.
     initialize = function() {
-      param_set <- paradox::ps(
+      param_set = paradox::ps(
         supp = paradox::p_dbl(lower = 0, upper = 1, default = 0.1, tags = "train"),
         conf = paradox::p_dbl(lower = 0, upper = 1, default = 0.5, tags = "train"),
         maxlen = paradox::p_int(lower = 2L, default = 5L, tags = "train"),
@@ -66,13 +66,13 @@ LearnerClassifCBA <- R6::R6Class(
   ),
   private = list(
     .train = function(task) {
-      pv <- self$param_set$get_values(tags = "train")
-      data <- as.data.frame(task$data())
+      pv = self$param_set$get_values(tags = "train")
+      data = as.data.frame(task$data())
       do.call(arulesCBA::CBA, c(list(formula = task$formula(), data = data), pv))
     },
     .predict = function(task) {
-      newdata <- as.data.frame(task$data(cols = task$feature_names))
-      pred <- stats::predict(self$model, newdata = newdata)
+      newdata = as.data.frame(task$data(cols = task$feature_names))
+      pred = stats::predict(self$model, newdata = newdata)
       list(response = as.character(pred))
     }
   )
