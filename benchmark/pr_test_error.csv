@@ -1,0 +1,51 @@
+task_id,learner_id,iteration,classif.ce
+sonar,cba (default),1,0.357142857142857
+sonar,cba (default),2,0.166666666666667
+sonar,cba (default),3,0.261904761904762
+sonar,cba (default),4,0.268292682926829
+sonar,cba (default),5,0.170731707317073
+sonar,cba (auto_tuner supp),1,0.333333333333333
+sonar,cba (auto_tuner supp),2,0.19047619047619
+sonar,cba (auto_tuner supp),3,0.261904761904762
+sonar,cba (auto_tuner supp),4,0.268292682926829
+sonar,cba (auto_tuner supp),5,0.219512195121951
+sonar,featureless,1,0.428571428571429
+sonar,featureless,2,0.357142857142857
+sonar,featureless,3,0.523809523809524
+sonar,featureless,4,0.560975609756098
+sonar,featureless,5,0.463414634146342
+sonar,cv_glmnet,1,0.357142857142857
+sonar,cv_glmnet,2,0.214285714285714
+sonar,cv_glmnet,3,0.285714285714286
+sonar,cv_glmnet,4,0.195121951219512
+sonar,cv_glmnet,5,0.268292682926829
+sonar,kknn (auto_tuner k),1,0.0952380952380952
+sonar,kknn (auto_tuner k),2,0.119047619047619
+sonar,kknn (auto_tuner k),3,0.119047619047619
+sonar,kknn (auto_tuner k),4,0.219512195121951
+sonar,kknn (auto_tuner k),5,0.146341463414634
+wine,cba (default),1,0.0833333333333333
+wine,cba (default),2,0.0277777777777778
+wine,cba (default),3,0.0277777777777778
+wine,cba (default),4,0.0571428571428571
+wine,cba (default),5,0
+wine,cba (auto_tuner supp),1,0.0833333333333333
+wine,cba (auto_tuner supp),2,0.0277777777777778
+wine,cba (auto_tuner supp),3,0.0277777777777778
+wine,cba (auto_tuner supp),4,0.0571428571428571
+wine,cba (auto_tuner supp),5,0
+wine,featureless,1,0.722222222222222
+wine,featureless,2,0.722222222222222
+wine,featureless,3,0.555555555555556
+wine,featureless,4,0.571428571428571
+wine,featureless,5,0.571428571428571
+wine,cv_glmnet,1,0
+wine,cv_glmnet,2,0.0277777777777778
+wine,cv_glmnet,3,0
+wine,cv_glmnet,4,0.0571428571428571
+wine,cv_glmnet,5,0.0285714285714286
+wine,kknn (auto_tuner k),1,0
+wine,kknn (auto_tuner k),2,0.0277777777777778
+wine,kknn (auto_tuner k),3,0.0277777777777778
+wine,kknn (auto_tuner k),4,0.0285714285714286
+wine,kknn (auto_tuner k),5,0.0571428571428571
